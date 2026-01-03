@@ -57,7 +57,7 @@ senha_encoded = urllib.parse.quote(senha, safe='')
 print("\n=== SENHA ENCODED ===")
 print(senha_encoded)
 print("\n=== COPIE A LINHA ABAIXO ===")
-print(f'export DATABASE_URL="postgres://postgres:{senha_encoded}@rds-finance-tracker.cqh40koaapaj.us-east-1.rds.amazonaws.com:5432/financetracker?sslmode=require"')
+print(f'export DATABASE_URL="postgres://postgres:{senha_encoded}@rds-finance-tracker.catmq2seo08k.us-east-1.rds.amazonaws.com:5432/financetracker?sslmode=require"')
 EOF
 
 # 2. Criar arquivo de variáveis de ambiente
@@ -65,7 +65,7 @@ nano finance-app.env
 
 # 3. Colar o resultado do script acima:
 export STORAGE=postgres
-export DATABASE_URL="postgres://postgres:SENHA_ENCODED@rds-finance-tracker.cqh40koaapaj.us-east-1.rds.amazonaws.com:5432/financetracker?sslmode=require"
+export DATABASE_URL="postgres://postgres:SENHA_ENCODED@rds-finance-tracker.catmq2seo08k.us-east-1.rds.amazonaws.com:5432/financetracker?sslmode=require"
 export HTTP_ADDR=:8080
 
 # Proteger o arquivo .env
@@ -90,18 +90,18 @@ psql --version
 export PGPASSWORD='SUA_SENHA'
 
 # 5. Testar conexão com RDS
-psql -h rds-finance-tracker.cqh40koaapaj.us-east-1.rds.amazonaws.com \
+psql -h rds-finance-tracker.catmq2seo08k.us-east-1.rds.amazonaws.com \
      -p 5432 -U postgres -d financetracker
 # Digite \q para sair
 
 # 6. Aplicar migration (criar tabelas)
-psql -h rds-finance-tracker.cqh40koaapaj.us-east-1.rds.amazonaws.com \
+psql -h rds-finance-tracker.catmq2seo08k.us-east-1.rds.amazonaws.com \
      -p 5432 -U postgres -d financetracker \
      -f 001_init.sql
 # Saída esperada: CREATE TABLE, CREATE INDEX (3x)
 
 # 7. Verificar tabelas criadas
-psql -h rds-finance-tracker.cqh40koaapaj.us-east-1.rds.amazonaws.com \
+psql -h rds-finance-tracker.catmq2seo08k.us-east-1.rds.amazonaws.com \
      -p 5432 -U postgres -d financetracker
 \dt
 \d transactions
@@ -119,7 +119,7 @@ curl -X POST http://localhost:8080/transactions \
   -d '{"type":"income","category":"salary","amount_cents":500000}'
 
 # 10. Verificar dados no RDS
-psql -h rds-finance-tracker.cqh40koaapaj.us-east-1.rds.amazonaws.com \
+psql -h rds-finance-tracker.catmq2seo08k.us-east-1.rds.amazonaws.com \
      -p 5432 -U postgres -d financetracker
 SELECT * FROM transactions;
 \q
