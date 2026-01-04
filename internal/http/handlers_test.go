@@ -14,7 +14,12 @@ func TestPOSTListSummary(t *testing.T) {
 	mux := NewMux(svc)
 
 	// cria income
-	body := []byte(`{"type":"income","category":"salary","amount_cents":500000}`)
+	body := []byte(`{
+  "type":"expense",
+  "category":"rent",
+  "amount_cents":150000,
+  "date":"2025-11-12"
+}`)
 	req := httptest.NewRequest(http.MethodPost, "/transactions", bytes.NewReader(body))
 	rec := httptest.NewRecorder()
 	mux.ServeHTTP(rec, req)
@@ -49,4 +54,7 @@ func TestPOSTListSummary(t *testing.T) {
 	if !bytes.Contains(rec.Body.Bytes(), []byte(`"income_cents":500000`)) {
 		t.Fatalf("summary body: %s", rec.Body.String())
 	}
+	if !bytes.Contains(rec.Body.Bytes(), []byte(`"amount_cents":500000`)) {
+    t.Fatalf("list body: %s", rec.Body.String())
+  }
 }
